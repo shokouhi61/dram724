@@ -413,8 +413,8 @@ def bootstrap():
     user = get_request_user()
     if not user:
         return jsonify({"ok": False, "error": "احراز هویت تلگرام نامعتبر است."}), 401
-        start_param = (
-        request.args.get("startapp", "").strip() or user.get("start_param", "").strip()
+    start_param = (
+    request.args.get("startapp", "").strip() or user.get("start_param", "").strip()
     )
     user_id = user["user_id"]
     now = datetime.now(timezone.utc).isoformat()
